@@ -1,4 +1,4 @@
-# 💰 Cash-Flow — แอปบันทึกรายรับรายจ่าย
+# CashFlow — แอปบันทึกรายรับรายจ่าย
 
 เว็บแอปจัดการการเงินส่วนตัวแบบ **Single Page Application** ทำงานได้ 100% บนเบราว์เซอร์
 ไม่ต้องมีเซิร์ฟเวอร์ ไม่ต้องสมัครสมาชิก ข้อมูลเก็บไว้ในเครื่องคุณเองผ่าน `localStorage`
@@ -43,8 +43,8 @@ Cash-Flow/
 
 ### รันบนเครื่อง
 ```bash
-git clone https://github.com/zetxero-ceo/Cash-Flow.git
-cd Cash-Flow
+git clone https://github.com/temmax00/cashflow.git
+cd cashflow
 ```
 เปิด `index.html` ด้วยเบราว์เซอร์ได้เลย — หรือใช้ dev server เพื่อให้ทำงานได้สมบูรณ์:
 
@@ -58,36 +58,10 @@ python -m http.server 8000
 รองรับ static hosting ทุกเจ้า — **GitHub Pages**, **Netlify**, **Vercel**, **Cloudflare Pages**
 แค่ push โฟลเดอร์ขึ้นไปก็ใช้งานได้ทันที ไม่ต้อง build
 
-🔗 **ใช้งานออนไลน์:** https://zetxero-ceo.github.io/Cash-Flow/
+🔗 **ใช้งานออนไลน์:** https://temmax00.github.io/cashflow/
 
 ---
 
-## 🗃️ โครงสร้างข้อมูล
-
-ข้อมูลทั้งหมดเก็บใน `localStorage` ภายใต้คีย์ **`cashflow_v1`**
-
-```javascript
-{
-  items: [           // รายการรายรับ-รายจ่าย
-    { id, date, name, amount, type, category, wallet, note }
-  ],
-  wallets: [         // บัญชี/กระเป๋าเงิน
-    { id, name, init }
-  ],
-  cats: {            // หมวดหมู่
-    income:  ["เงินเดือน", "โบนัส", ...],
-    expense: ["อาหาร", "เดินทาง", ...]
-  },
-  installments: [    // รายการผ่อน
-    { id, type, name, total, monthly, terms, paid, date, note }
-  ],
-  bills: [           // บิล/รายการประจำ
-    { id, name, amount, type, due, category, wallet, repeat, paid }
-  ]
-}
-```
-
----
 
 ## 📥 นำเข้า / ส่งออก Excel
 
@@ -121,13 +95,6 @@ python -m http.server 8000
 ข้อมูลอยู่ในเบราว์เซอร์เครื่องนี้เท่านั้น — **การล้าง cache/site data จะทำให้ข้อมูลหายถาวร**
 แนะนำให้กด **"สำรองข้อมูล"** หรือ **ส่งออก Excel** เป็นประจำ
 
----
-
-## 🌐 การรองรับเบราว์เซอร์
-
-Chrome / Edge / Firefox / Safari เวอร์ชันใหม่ (ต้องรองรับ `CanvasRenderingContext2D.roundRect` — Chrome 99+, Safari 16.4+)
-
----
 
 ## 📄 License
 
